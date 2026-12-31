@@ -1,0 +1,13 @@
+{
+  "name": "frelora-project",
+  "private": true,
+  "description": "Shortcuts for the three Frelora folders. See README.md.",
+  "scripts": {
+    "setup": "npm --prefix frelora-accounts-test ci && npm --prefix frelora-admin-preview ci",
+    "start": "node frelora-accounts-test/start.cjs",
+    "new-admin": "node frelora-accounts-test/start.cjs --new-admin",
+    "test": "npm --prefix frelora-accounts-test test",
+    "admin": "npm --prefix frelora-admin-preview run dev",
+    "admin:build": "npm --prefix frelora-admin-preview run build:test"
+  }
+}

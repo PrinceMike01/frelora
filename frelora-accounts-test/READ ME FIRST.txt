@@ -1,0 +1,28 @@
+FRELORA TEST
+It runs only on this laptop. Nothing goes online.
+Customers don't have accounts. Only the admin signs in.
+
+BEFORE THE FIRST TIME
+1. Install Node.js if you don't have it: open https://nodejs.org, download the LTS version, and press Next until it finishes.
+
+START
+2. Double-click START in this folder. The first time it needs the internet and can take a minute.
+   A black window opens. Leave it open while you test.
+3. If there is no admin yet, your browser opens "Set up the admin". Choose your name, email and a password of 12 or more characters. Use a password you don't use anywhere else.
+   After that, START opens the tracking page. If nothing opens, use the links in the black window.
+
+TRY TRACKING: http://localhost:4300/tracking.html
+4. Type FRL-EXAMPLE and press Track. The example moves on the map.
+5. Type any other code. It says "No shipment found".
+
+TRY THE ADMIN: http://localhost:4300/admin/
+6. Open Customers and press "Add customer". Fill in the form and save.
+7. Press the name to open the customer's page.
+8. Open Change record. Everything the admin did is there.
+
+GOOD TO KNOW
+- Shipments can't be added or changed in the admin. They open once the company is confirmed.
+- Forgot the admin password? Close the black window and open NEW ADMIN PASSWORD. Customers stay as they are.
+- After 5 wrong passwords, wait 15 minutes.
+- To stop, close the black window. Everything you saved is still there next time.
+- To begin again with no customers and no admin, stop the test and delete the "data" folder inside this folder.

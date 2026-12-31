@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="description" content="Enter your tracking number to see your shipment. No account needed.">
+<title>Tracking — Frelora</title>
+<script src="assets/js/head.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C2570B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lib/fontawesome.css">
+<link rel="stylesheet" href="assets/lib/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.cursor-dot,.cursor-ring{display:none!important}.rv,.rv-l,.rv-r,.rv-s{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="tracking" data-title="meta.title.tracking">
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="siteHeader"></header>
+<main id="main">
+
+<div class="phero">
+  <div class="crumbs"><a href="index.html" data-i18n="nav.home">Home</a><i class="fas fa-chevron-right"></i><span data-i18n="track.kicker">Tracking</span></div>
+  <h1 data-i18n="track.title">Track your shipment</h1>
+  <p data-i18n="track.lead">Enter the number from your booking confirmation or receipt.</p>
+</div>
+
+<section class="sec">
+  <div class="cust">
+    <form class="trackbar" id="shipForm" novalidate style="max-width:100%;opacity:1;animation:none">
+      <input type="text" id="shipInput" maxlength="40" autocomplete="off" placeholder="FRL-EXAMPLE" data-i18n-aria="hero.track.ph">
+      <button type="submit" class="btn"><i class="fas fa-magnifying-glass"></i><span data-i18n="track.btn">Track</span></button>
+    </form>
+    <p class="trk-err" id="shipErr" hidden data-i18n="track.err"></p>
+    <span class="hint" style="margin-top:12px"><i class="fas fa-circle-info"></i><span data-i18n="track.hint">Your tracking number is on your receipt</span></span>
+    <div role="status"><div class="ship-soon" id="shipNone" hidden><i class="fas fa-circle-xmark"></i><div><b data-i18n="x.none"></b><span data-i18n="x.none.p"></span></div></div></div>
+
+    <p class="ex-label" id="exBar" hidden><span data-i18n="x.ex">Example shipment</span></p>
+    <div class="map-shell">
+      <div id="trackMap"></div>
+      <p class="map-wait" id="mapWait" role="status" data-i18n="x.map.wait"></p>
+      <div class="ex-now" id="exNow" hidden><b data-i18n="x.s3">In transit</b><span class="ex-by"></span></div>
+    </div>
+    <p class="map-cap" id="mapCap" data-i18n="x.cap"></p>
+
+    <!-- One fixed example, for looking at the design. It is not a record and there is no list of codes. -->
+    <div class="ex" id="example" tabindex="-1" hidden>
+      <div class="ex-head"><div><small>Shipment code</small><h2>FRL-EXAMPLE</h2></div><div class="ex-st"><span class="ex-by"></span><span class="chip a"><i></i><span data-i18n="x.s3">In transit</span></span></div></div>
+      <div class="ex-grid">
+        <div class="ex-photo"><i class="fas fa-box"></i><b>Photo of the parcel</b><span>The company adds a photo it takes of the actual parcel when it is collected.</span></div>
+        <div class="ex-card"><h3>Progress</h3>
+          <div role="list">
+            <div class="step done" role="listitem"><div class="sdot"></div><div><b data-i18n="x.s1">Order received</b><span class="sr" data-i18n="x.s.done">Done</span><span>Example date</span></div></div>
+            <div class="step done" role="listitem"><div class="sdot"></div><div><b data-i18n="x.s2">Picked up</b><span class="sr" data-i18n="x.s.done">Done</span><span>Arrived at the warehouse, Example Town A, example date</span></div></div>
+            <div class="step now" role="listitem"><div class="sdot"></div><div><b data-i18n="x.s3">In transit</b><span class="sr" data-i18n="x.s.now">Current stage</span><span>Between Example Town A and Example Town B</span></div></div>
+            <div class="step pending" role="listitem"><div class="sdot"></div><div><b data-i18n="x.s4">Out for delivery</b><span>Not yet</span></div></div>
+            <div class="step pending" role="listitem"><div class="sdot"></div><div><b data-i18n="x.s5">Delivered</b><span>Not yet</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="trk-det ex-det"><div class="det"><span>From</span><b>Example Town A</b></div><div class="det"><span>To</span><b>Example Town B</b></div><div class="det"><span>Expected</span><b>Example date</b></div><div class="det"><span>Contents</span><b>Example item</b></div><div class="det"><span>Weight</span><b>0.0 kg</b></div><div class="det"><span>Last update</span><b>Example time</b></div></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+<footer id="siteFooter"></footer>
+<script src="assets/lib/leaflet.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

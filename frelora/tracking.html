@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="description" content="Enter your tracking number to see your shipment. No account needed.">
+<title>Tracking — Frelora</title>
+<script src="assets/js/head.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C2570B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lib/fontawesome.css">
+<link rel="stylesheet" href="assets/lib/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.cursor-dot,.cursor-ring{display:none!important}.rv,.rv-l,.rv-r,.rv-s{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="tracking" data-title="meta.title.tracking">
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="siteHeader"></header>
+<main id="main">
+
+<div class="phero">
+  <div class="crumbs"><a href="index.html" data-i18n="nav.home">Home</a><i class="fas fa-chevron-right"></i><span data-i18n="track.kicker">Tracking</span></div>
+  <h1 data-i18n="track.title">Track your shipment</h1>
+  <p data-i18n="track.lead">Enter the number from your booking confirmation or receipt.</p>
+</div>
+
+<section class="sec">
+  <div class="cust">
+    <form class="trackbar" id="shipForm" novalidate style="max-width:100%;opacity:1;animation:none">
+      <input type="text" id="shipInput" maxlength="40" autocomplete="off" data-i18n-ph="track.ph" data-i18n-aria="hero.track.ph">
+      <button type="submit" class="btn"><i class="fas fa-magnifying-glass"></i><span data-i18n="track.btn">Track</span></button>
+    </form>
+    <p class="trk-err" id="shipErr" hidden data-i18n="track.err"></p>
+    <span class="hint" style="margin-top:12px"><i class="fas fa-circle-info"></i><span data-i18n="track.hint">Your tracking number is on your receipt</span></span>
+    <div role="status"><div class="ship-soon" id="shipSoon" hidden><i class="fas fa-clock"></i><div><b data-i18n="soon.track.h"></b><span data-i18n="soon.track"></span></div></div></div>
+    <div class="map-shell"><div id="trackMap"></div></div>
+    <p class="map-cap" data-i18n="c.map"></p>
+  </div>
+</section>
+
+</main>
+<footer id="siteFooter"></footer>
+<script src="assets/lib/leaflet.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

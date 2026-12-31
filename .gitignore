@@ -1,0 +1,5 @@
+node_modules/
+dist/
+/frelora-accounts-test/data/
+.env*
+.DS_Store

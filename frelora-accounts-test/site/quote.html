@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://tiles.openfreemap.org; worker-src blob:; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F5F1">
+<meta name="description" content="Ask Frelora for a freight quote.">
+<title>Get a quote — Frelora</title>
+<script src="assets/js/head.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C2570B'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lib/fontawesome.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.cursor-dot,.cursor-ring{display:none!important}.rv,.rv-l,.rv-r,.rv-s{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body data-page="quote" data-title="nav.quote">
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="siteHeader"></header>
+<main id="main">
+
+<div class="phero">
+  <div class="crumbs"><a href="index.html" data-i18n="nav.home">Home</a><i class="fas fa-chevron-right"></i><span data-i18n="nav.quote">Get a quote</span></div>
+  <h1 data-i18n="nav.quote">Get a quote</h1>
+  <p data-i18n="q.lead"></p>
+</div>
+
+<section class="sec">
+  <div class="quote-wrap">
+    <div class="form-card" id="quoteCard">
+      <form id="quoteForm" novalidate>
+        <h3 data-i18n="q.h">Your shipment</h3>
+        <p data-i18n="cta.sub">Reply within 2 business hours.</p>
+        <div class="fgrid">
+          <div class="fld"><label for="qName" data-i18n="f.name">Full name</label><input id="qName" maxlength="120" autocomplete="name" type="text" required data-i18n-ph="f.name.ph" placeholder="Jane Cooper"></div>
+          <div class="fld"><label for="qEmail" data-i18n="f.email">Work email</label><input id="qEmail" maxlength="200" autocomplete="email" type="email" required data-i18n-ph="f.email.ph" placeholder="jane@company.com"></div>
+          <div class="fld"><label for="qOrigin" data-i18n="f.origin">Origin</label><input id="qOrigin" maxlength="120" autocomplete="off" type="text" required data-i18n-ph="f.origin.ph" placeholder="Shanghai, CN"></div>
+          <div class="fld"><label for="qDest" data-i18n="f.dest">Destination</label><input id="qDest" maxlength="120" autocomplete="off" type="text" required data-i18n-ph="f.dest.ph" placeholder="New York, US"></div>
+          <div class="fld full"><label for="qMode" data-i18n="f.mode">Transport mode</label>
+            <select id="qMode" required>
+              <option value="" selected disabled data-i18n="f.mode.ph">Select a mode…</option>
+              <option value="ocean-fcl" data-i18n="f.m1">Ocean — FCL</option><option value="ocean-lcl" data-i18n="f.m2">Ocean — LCL</option><option value="air" data-i18n="f.m3">Air cargo</option><option value="road" data-i18n="f.m4">Road transport</option><option value="warehousing" data-i18n="f.m5">Warehousing</option><option value="unsure" data-i18n="f.m6">Not sure — advise me</option>
+            </select>
+          </div>
+          <div class="fld full"><label for="qCargo" data-i18n="f.cargo">Cargo details (optional)</label><textarea id="qCargo" maxlength="2000" data-i18n-ph="f.cargo.ph" placeholder="e.g. 2 × 40' HC…"></textarea></div>
+          <button type="submit" class="btn fsub"><i class="fas fa-paper-plane"></i><span data-i18n="f.submit">Send quote request</span></button>
+          <div class="fnote" data-i18n="f.note">No spam.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="siteFooter"></footer>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
